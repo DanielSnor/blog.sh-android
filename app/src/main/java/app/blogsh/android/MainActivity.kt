@@ -17,6 +17,7 @@ import app.blogsh.android.model.Colours
 import app.blogsh.android.model.DayNight
 import app.blogsh.android.model.Engine
 import app.blogsh.android.model.Reading
+import app.blogsh.android.model.SpentCodes
 import app.blogsh.android.ui.BlogshTheme
 import app.blogsh.android.ui.HomeScreen
 import app.blogsh.android.ui.HomeState
@@ -42,7 +43,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         BlogshApp.speak(this)
-        take(intent)
+        // An activity the system brings back is handed the intent it was first
+        // opened with: a link in it was taken then.
+        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) {
+            take(intent?.takeUnless { SpentCodes.has(it.dataString.orEmpty()) })
+        }
         bars(Colours.own, Reading.shared.dayNight)
         setContent {
             // The bars at the screen's edges are the ground's own colour, by day and by

@@ -37,6 +37,7 @@ import app.blogsh.android.model.KeyStore
 import app.blogsh.android.model.Pairing
 import app.blogsh.android.model.PairingCode
 import app.blogsh.android.model.PairingError
+import app.blogsh.android.model.SpentCodes
 import app.blogsh.android.model.TrustOnFirstUse
 import app.blogsh.android.model.isCalledOff
 import app.blogsh.android.ui.Command
@@ -154,6 +155,7 @@ fun AddBlogSheet(initialCode: String = "", into: Blog? = null, onBack: () -> Uni
                     Pairing.handIn(line, device, code)
                 }
             }
+            SpentCodes.spend(code)
             // The server that answered is the one this blog's connections expect from now on.
             BlogShelf.notes.write(TrustOnFirstUse.notesKey(code.host, code.port), handed.server)
             val known = Pairing.known(handed.device, device)

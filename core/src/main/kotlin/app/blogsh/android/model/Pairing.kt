@@ -331,3 +331,30 @@ object Pairing {
         override fun findExistingAlgorithms(hostname: String, port: Int): List<String> = emptyList()
     }
 }
+
+/**
+ * The codes that have let this device in. A code is good once, but the
+ * system keeps the link the app was opened with and hands it in again
+ * whenever it starts the app anew -- after an update, or once it has
+ * stopped it -- and a spent code is not to be offered a second time.
+ */
+object SpentCodes {
+    private const val KEY = "pairing.spent"
+    private const val KEPT = 20
+
+    fun spend(code: PairingCode, notes: Notes = BlogShelf.notes) {
+        notes.write(KEY, (all(notes) - mark(code) + mark(code)).takeLast(KEPT).joinToString(" "))
+    }
+
+    /** Whether the link is a code that has been used here. */
+    fun has(link: String, notes: Notes = BlogShelf.notes): Boolean {
+        val code = runCatching { PairingCode(link) }.getOrNull() ?: return false
+        return mark(code) in all(notes)
+    }
+
+    private fun all(notes: Notes): List<String> = notes.read(KEY)?.split(' ')?.filter { it.isNotEmpty() } ?: emptyList()
+
+    // What is written down is not the code's key, only what tells it from another.
+    private fun mark(code: PairingCode): String =
+        java.security.MessageDigest.getInstance("SHA-256").digest(code.seed).joinToString("") { "%02x".format(it) }
+}

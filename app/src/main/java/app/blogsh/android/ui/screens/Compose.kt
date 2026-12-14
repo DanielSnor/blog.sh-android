@@ -7,6 +7,8 @@ import app.blogsh.android.ui.Picked
 import app.blogsh.android.ui.rememberTextFilePicker
 import app.blogsh.android.ui.readTextFile
 import app.blogsh.android.ui.rememberHost
+import app.blogsh.android.ui.copyText
+import app.blogsh.android.ui.DoneRow
 import app.blogsh.android.ui.stringResource
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -176,6 +178,8 @@ fun ComposeScreen() {
     var sending by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf<String?>(null) }
     var made by remember { mutableStateOf<ActionAnswer?>(null) }
+    // The slug the clipboard was last given from here.
+    var copied by remember { mutableStateOf<String?>(null) }
     // Counted when a sending has answered: the page goes to the answer.
     var answered by remember { mutableStateOf(0) }
     var previewing by remember { mutableStateOf(false) }
@@ -290,6 +294,7 @@ fun ComposeScreen() {
         // What the last sending answered is not this one's answer: left
         // standing under a sending that failed, it read as a success.
         made = null
+        copied = null
         Desk.began(to)
         var came = false
         val going = Unsent(title, tags, state.text, series = series)
@@ -340,6 +345,7 @@ fun ComposeScreen() {
         sending = true
         problem = null
         made = null
+        copied = null
         try {
             // What is put by has code's quotes in its code, as what is sent has.
             val post = Waiting(title = title, tags = tags, text = CodeQuotes.settled(state.text), at = Now.instant().toEpochMilli(), receipt = receipt, series = series)
@@ -411,6 +417,7 @@ fun ComposeScreen() {
 
     fun forget() {
         made = null
+        copied = null
     }
 
     // Neither ends with the form: a post on its way arrives, and is
@@ -524,6 +531,15 @@ fun ComposeScreen() {
             SectionLabel(stringResource(R.string.done))
             Plate {
                 row { Text(stringResource(R.string.draft_written, made.slug), color = Theme.ink, style = ui(15f)) }
+                // The sentence can only be taken whole, and what is wanted
+                // elsewhere is the slug alone.
+                row {
+                    if (copied == made.slug) DoneRow(stringResource(R.string.copied))
+                    else Command(stringResource(R.string.copy_the_slug), Symbols.docOnDoc) {
+                        copyText(context, "slug", made.slug)
+                        copied = made.slug
+                    }
+                }
                 made.warnings?.plain?.forEach { warning ->
                     row { Text(warning, color = Theme.muted, style = ui(13f)) }
                 }

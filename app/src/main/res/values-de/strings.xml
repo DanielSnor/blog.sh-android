@@ -86,6 +86,7 @@
     <string name="connection">Verbindung</string>
     <string name="copied">Kopiert</string>
     <string name="copy_the_authorized_keys_line">Zeile für authorized_keys kopieren</string>
+    <string name="copy_the_slug">Slug kopieren</string>
     <string name="dark">Dunkel</string>
     <string name="day">Tag</string>
     <string name="delete">Löschen</string>

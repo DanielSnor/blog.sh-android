@@ -86,6 +86,7 @@
     <string name="connection">Connection</string>
     <string name="copied">Copied</string>
     <string name="copy_the_authorized_keys_line">Copy the authorized_keys line</string>
+    <string name="copy_the_slug">Copy the slug</string>
     <string name="dark">Dark</string>
     <string name="day">Day</string>
     <string name="delete">Delete</string>

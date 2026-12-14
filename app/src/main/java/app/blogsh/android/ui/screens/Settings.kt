@@ -414,7 +414,9 @@ fun BuildMark(modifier: Modifier = Modifier, stamp: BuildStamp = BuildStamp.own)
         }
         // The version first: it is what a person asks about. The time and
         // the commit under it tell one copy from another.
-        stamp.version?.let { Text(it, color = Theme.ink, style = mono(13f)) }
+        stamp.version?.let { version ->
+            Text(version + (stamp.number?.let { " ($it)" } ?: ""), color = Theme.ink, style = mono(13f))
+        }
         stamp.built?.let { Text(RowDate.numeric(Instant.ofEpochMilli(it)), color = Theme.muted, style = mono(12f)) }
         stamp.commit?.let { SelectionContainer { Text(it, color = Theme.muted, style = mono(12f)) } }
         if (asking) Busy(16.dp, modifier = Modifier.padding(top = 4.dp))

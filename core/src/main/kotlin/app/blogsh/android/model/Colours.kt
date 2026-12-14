@@ -163,6 +163,8 @@ data class BuildStamp(
     val built: Long?,
     /** The version, as the app is named by it: 0.7.4. */
     val version: String? = null,
+    /** The build's number, which tells two builds of one version apart. */
+    val number: Int? = null,
 ) {
     companion object {
         /** This build's own, as its build wrote it into the app -- the app reads it (`Device.stamp`). */

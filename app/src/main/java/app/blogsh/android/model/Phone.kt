@@ -35,7 +35,7 @@ object Phone {
         Device.stamp = {
             runCatching { BuildStamp.of(context.assets.open("BuildStamp.txt").bufferedReader().use { it.readText() }) }
                 .getOrDefault(BuildStamp(null, null))
-                .copy(version = BuildConfig.VERSION_NAME.ifEmpty { null })
+                .copy(version = BuildConfig.VERSION_NAME.ifEmpty { null }, number = BuildConfig.VERSION_CODE)
         }
         Device.log = { what, error -> Log.w("blogsh", what, error) }
         Spoken.source = { word, args -> BlogshApp.context.getString(word.id, *args) }

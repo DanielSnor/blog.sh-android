@@ -143,6 +143,7 @@
     <string name="mode">Modus</string>
     <string name="moved">Verschoben</string>
     <string name="muted_text">Gedämpfter Text</string>
+    <string name="name_of_the_series">Name der Serie.</string>
     <string name="near_enough_not_exact_the_blog_itself">Nah dran, nicht genau: den Beitrag rendert erst das Blog, und die echte Vorschau ist die des Entwurfs nach dem Senden.</string>
     <string name="new_post">Neuer Beitrag</string>
     <string name="new_slug">Neuer Slug</string>
@@ -325,6 +326,7 @@
     <string name="the_schedule_is_cancelled_the_post_is">Der Plan ist aufgehoben, der Beitrag ist wieder ein Entwurf.</string>
     <string name="the_scheduled_post_queue">Die Warteschlange der geplanten Beiträge</string>
     <string name="the_sentences_are_the_blog_s_own">Die Sätze sind die des Blogs – in der Sprache der App, wo die Engine des Blogs sie hat, sonst in seiner eigenen. Von hier aus wird nichts repariert.</string>
+    <string name="the_server_answered_but_it_and_the">Der Server %1$s hat geantwortet, aber er und die App konnten sich nicht auf eine Verschlüsselung einigen. Die App kennt die Chiffren aes256-gcm, aes128-gcm und aes128-ctr, die Schlüsselaustauschverfahren curve25519-sha256, ecdh-sha2-nistp256, 384 und 521 und diffie-hellman-group14-sha256 und einen Serverschlüssel vom Typ ed25519 oder ecdsa.</string>
     <string name="the_server_did_not_answer_is_this">Der Server %1$s hat nicht geantwortet. Ist dieses Gerät in einem Netz, aus dem der Server erreichbar ist?</string>
     <string name="the_server_closed_the_connection_without_an">Der Server hat die Verbindung ohne Antwort geschlossen.</string>
     <string name="the_server_does_not_know_this_blog_2">Der Server kennt den Schlüssel dieses Blogs nicht. Der Blog wurde per Code verbunden; kopple ihn in seinen Einstellungen erneut.</string>

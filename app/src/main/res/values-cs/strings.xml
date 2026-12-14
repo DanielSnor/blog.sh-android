@@ -143,6 +143,7 @@
     <string name="mode">Režim</string>
     <string name="moved">Přesunuto</string>
     <string name="muted_text">Tlumený text</string>
+    <string name="name_of_the_series">Název série.</string>
     <string name="near_enough_not_exact_the_blog_itself">Přibližně, ne přesně: příspěvek vykresluje až blog a skutečný náhled je náhled konceptu po odeslání.</string>
     <string name="new_post">Nový příspěvek</string>
     <string name="new_slug">Nový slug</string>
@@ -325,6 +326,7 @@
     <string name="the_schedule_is_cancelled_the_post_is">Plán je zrušený, příspěvek je zase koncept.</string>
     <string name="the_scheduled_post_queue">Fronta naplánovaných příspěvků</string>
     <string name="the_sentences_are_the_blog_s_own">Věty jsou vlastní slova blogu – v jazyce appky, pokud ho engine blogu umí, jinak v jazyce blogu. Odsud se nic neopravuje.</string>
+    <string name="the_server_answered_but_it_and_the">Server %1$s odpověděl, ale na šifrování se s appkou nedohodl. Appka umí šifry aes256-gcm, aes128-gcm a aes128-ctr, výměnu klíčů curve25519-sha256, ecdh-sha2-nistp256, 384 a 521 a diffie-hellman-group14-sha256 a klíč serveru typu ed25519 nebo ecdsa.</string>
     <string name="the_server_did_not_answer_is_this">Server %1$s se neozval. Je tohle zařízení v síti, ze které je na server vidět?</string>
     <string name="the_server_closed_the_connection_without_an">Server zavřel spojení bez odpovědi.</string>
     <string name="the_server_does_not_know_this_blog_2">Server klíč tohohle blogu nezná. Blog byl připojen kódem; v jeho nastavení ho spáruj znovu.</string>

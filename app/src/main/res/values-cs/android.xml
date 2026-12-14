@@ -16,4 +16,5 @@
     <string name="android_newest_version">Tohle je nejnovější verze.</string>
     <string name="android_no_release_yet">Zatím nevyšla žádná verze.</string>
     <string name="android_could_not_ask_github">GitHubu se nepodařilo zeptat. Je zařízení připojené k síti?</string>
+    <string name="android_no_common_cipher">Server %1$s odpověděl, ale na šifrování se s appkou nedohodl. Appka umí šifry chacha20-poly1305, aes-gcm a aes-ctr, výměnu klíčů curve25519-sha256, ecdh-sha2-nistp256, 384 a 521 a diffie-hellman-group14 až 18 s SHA-2, kontrolní součty hmac-sha2-256 a 512 a klíč serveru typu ed25519, ecdsa nebo rsa.</string>
 </resources>

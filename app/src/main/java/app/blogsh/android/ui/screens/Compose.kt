@@ -96,6 +96,7 @@ import app.blogsh.android.ui.PrimaryButton
 import app.blogsh.android.ui.ProblemLine
 import app.blogsh.android.ui.RowDate
 import app.blogsh.android.ui.SectionLabel
+import app.blogsh.android.ui.SeriesSuggestions
 import app.blogsh.android.ui.Symbols
 import app.blogsh.android.ui.TagSuggestions
 import app.blogsh.android.ui.Theme
@@ -147,6 +148,7 @@ fun ComposeScreen() {
     }
     var title by remember { mutableStateOf(handed?.first?.title ?: kept?.title ?: "") }
     var tags by remember { mutableStateOf(handed?.first?.tags ?: kept?.tags ?: "") }
+    var series by remember { mutableStateOf(handed?.first?.series ?: kept?.series ?: "") }
     val state = remember { EditorState(handed?.first?.text ?: kept?.text ?: "") }
     // What was brought back when the form opened, for the line that says so.
     var broughtBack by remember { mutableStateOf(kept) }
@@ -224,6 +226,7 @@ fun ComposeScreen() {
             val read = readTextFile(context, file)
             title = read.filling(title, read.title)
             tags = read.filling(tags, read.tags)
+            series = read.filling(series, read.series)
             if (read.body.isNotEmpty()) state.insertParagraph(read.body)
         } catch (e: TextFile.NotTaken) {
             untaken = e.why.words
@@ -270,6 +273,7 @@ fun ComposeScreen() {
         from = null
         title = ""
         tags = ""
+        series = ""
         state.set("")
         shots = emptyList()
         // Said here and not left to the form's own noticing: a form that
@@ -288,7 +292,7 @@ fun ComposeScreen() {
         made = null
         Desk.began(to)
         var came = false
-        val going = Unsent(title, tags, state.text)
+        val going = Unsent(title, tags, state.text, series = series)
         val held = from
         try {
             problem = null
@@ -298,7 +302,7 @@ fun ComposeScreen() {
             // What goes has code's quotes in its code, whether or not the
             // editor was left before the key was pressed. The form's own
             // text is not written over for it: the keyboard may still be in it.
-            val markdown = Markdown.file(title, tags, CodeQuotes.settled(body), receipt = receipt)
+            val markdown = Markdown.file(title, tags, CodeQuotes.settled(body), receipt = receipt, series = series)
             val files = Kept.sent(shots, body).map { DeliveryFile(it.name, it.data) } +
                 DeliveryFile(Markdown.fileName(title, body), markdown.toByteArray(Charsets.UTF_8))
             made = Engine.delivered(files, to = to)
@@ -338,7 +342,7 @@ fun ComposeScreen() {
         made = null
         try {
             // What is put by has code's quotes in its code, as what is sent has.
-            val post = Waiting(title = title, tags = tags, text = CodeQuotes.settled(state.text), at = Now.instant().toEpochMilli(), receipt = receipt)
+            val post = Waiting(title = title, tags = tags, text = CodeQuotes.settled(state.text), at = Now.instant().toEpochMilli(), receipt = receipt, series = series)
             val going = Kept.sent(shots, state.text)
             withContext(Dispatchers.IO) { WaitingRoom.put(post, going, to) }
             startEmpty()
@@ -363,7 +367,7 @@ fun ComposeScreen() {
         val post = handed?.first
         if (post != null) {
             WaitingRoom.hold(post.id, blog)
-            Unsent(title, tags, state.text, Now.instant().toEpochMilli(), receipt, from).keep(blog, BlogShelf.notes)
+            Unsent(title, tags, state.text, Now.instant().toEpochMilli(), receipt, from, series).keep(blog, BlogShelf.notes)
         }
         if (WaitingRoom.release(blog, except = from) || post != null) Desk.changed()
     }
@@ -380,8 +384,8 @@ fun ComposeScreen() {
     // it is about to be closed. Not when the form opens -- a form that
     // was only opened was not written in.
     LaunchedEffect(Unit) {
-        snapshotFlow { Triple(title, tags, state.text) }.drop(1).collect { (title, tags, text) ->
-            blog?.let { Unsent(title, tags, text, Now.instant().toEpochMilli(), receipt, from).keep(it, BlogShelf.notes) }
+        snapshotFlow { Unsent(title, tags, state.text, series = series) }.drop(1).collect { written ->
+            blog?.let { written.copy(at = Now.instant().toEpochMilli(), receipt = receipt, from = from).keep(it, BlogShelf.notes) }
             Desk.changed()
         }
     }
@@ -437,6 +441,16 @@ fun ComposeScreen() {
             row { PaperEditor(state, minHeight = 200.dp, enabled = !busy) }
             row {
                 LaunchedEffect(Unit) { TagStore.loadIfNeeded() }
+                FieldRow(
+                    stringResource(R.string.series), series, { series = it }, prompt = stringResource(R.string.name_of_the_series),
+                    keyboard = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+                    enabled = !busy,
+                )
+            }
+            if (TagStore.suggestSeries(series).isNotEmpty()) {
+                row { SeriesSuggestions(series, { series = it }) }
+            }
+            row {
                 FieldRow(
                     stringResource(R.string.tags), tags, { tags = it }, prompt = stringResource(R.string.comma_separated),
                     keyboard = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
@@ -502,7 +516,7 @@ fun ComposeScreen() {
         }
         // A key that cannot be pressed says why, where the form looks
         // as if it had something to send.
-        if (!Unsent(title, tags, text).canBeSent && (title + tags).isNotBlank()) Hint(stringResource(R.string.the_text_is_missing_the_blog_takes))
+        if (!Unsent(title, tags, text).canBeSent && (title + tags + series).isNotBlank()) Hint(stringResource(R.string.the_text_is_missing_the_blog_takes))
         if (offline) Hint(stringResource(R.string.the_blog_s_server_cannot_be_reached))
         problem?.let { ProblemLine(it) }
 

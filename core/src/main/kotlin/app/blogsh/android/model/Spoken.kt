@@ -19,6 +19,7 @@ object Spoken {
  */
 @Suppress("EnumEntryName")
 enum class Word {
+    android_no_common_cipher,
     something_else_holds_the_blog_just_now,
     the_app_has_no_key_yet,
     the_blog_said_no_2,

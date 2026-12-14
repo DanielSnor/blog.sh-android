@@ -74,6 +74,7 @@ fun WaitingSheet(onDismiss: () -> Unit, write: () -> Unit) {
             is Outbox.Outcome.Sent -> Herald.shared.say(context.getString(R.string.draft_written, outcome.slug))
             Outbox.Outcome.Waits -> said = if (Reach.shared.isOffline(Blogs.current)) stillWaits else null
             // Its reason is written on the post, and shown with it.
+            is Outbox.Outcome.Held -> said = outcome.words
             is Outbox.Outcome.Refused -> {}
         }
     }

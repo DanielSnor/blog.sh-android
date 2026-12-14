@@ -20,7 +20,7 @@ import java.nio.charset.CodingErrorAction
  */
 object TextFile {
     /** What was read: the text, and what a header said of it. */
-    data class Read(val title: String? = null, val tags: String? = null, val body: String) {
+    data class Read(val title: String? = null, val tags: String? = null, val body: String, val series: String? = null) {
         /**
          * What a field of the form holds once the file was taken: a
          * field written in is left as it is, an empty one takes what
@@ -76,7 +76,7 @@ object TextFile {
         if (data.size > CEILING) throw NotTaken(Failure.TooLarge)
         val text = text(data) ?: throw NotTaken(Failure.NotText)
         val read = read(text)
-        if (read.body.isEmpty() && read.title == null && read.tags == null) throw NotTaken(Failure.Empty)
+        if (read.body.isEmpty() && read.title == null && read.tags == null && read.series == null) throw NotTaken(Failure.Empty)
         return read
     }
 
@@ -134,7 +134,7 @@ object TextFile {
 
     /**
      * The text taken apart: a header, where the text opens with one and
-     * closes it, gives its title and its tags and is gone from the text.
+     * closes it, gives its title, its tags and its series and is gone from the text.
      * A `---` that nothing closes is a line of the text.
      */
     fun read(text: String): Read {
@@ -143,7 +143,7 @@ object TextFile {
         val end = if (isFence(lines.first())) lines.drop(1).indexOfFirst(::isFence) + 1 else 0
         if (end <= 0) return Read(body = text.trim())
         val header = lines.subList(1, end)
-        return Read(title(header), tags(header), lines.drop(end + 1).joinToString("\n").trim())
+        return Read(title(header), tags(header), lines.drop(end + 1).joinToString("\n").trim(), series(header))
     }
 
     /** What stands after `key:` on its own line of the header, and where. */
@@ -158,6 +158,8 @@ object TextFile {
     }
 
     private fun title(header: List<String>): String? = value("title", header)?.let { unquoted(it.second) }?.ifEmpty { null }
+
+    private fun series(header: List<String>): String? = value("series", header)?.let { unquoted(it.second) }?.ifEmpty { null }
 
     /**
      * The tags as the form's field holds them, comma separated --

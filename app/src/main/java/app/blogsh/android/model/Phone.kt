@@ -138,6 +138,7 @@ fun Spoken.say(id: Int, vararg args: Any): String = BlogshApp.context.getString(
 /** Where the model's own words are among the app's resources: every one of them, or the build says which is missing. */
 val Word.id: Int
     get() = when (this) {
+        Word.android_no_common_cipher -> R.string.android_no_common_cipher
         Word.something_else_holds_the_blog_just_now -> R.string.something_else_holds_the_blog_just_now
         Word.the_app_has_no_key_yet -> R.string.the_app_has_no_key_yet
         Word.the_blog_said_no_2 -> R.string.the_blog_said_no_2

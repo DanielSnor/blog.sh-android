@@ -38,6 +38,8 @@ data class Unsent(
      * form finds them there again.
      */
     val from: String? = null,
+    /** Optional, as a post kept by an app that did not have it yet must still be read. */
+    val series: String? = null,
 ) {
     /**
      * A post the blog would take: it has words under its header. A title
@@ -47,7 +49,7 @@ data class Unsent(
     val canBeSent: Boolean get() = text.isNotBlank()
 
     /** Nothing worth keeping: spaces and line breaks are not writing. */
-    val isEmpty: Boolean get() = listOf(title, tags, text).all { it.isBlank() }
+    val isEmpty: Boolean get() = listOf(title, tags, series ?: "", text).all { it.isBlank() }
 
     /**
      * What to call it where it is listed: its title, or -- written
@@ -83,7 +85,7 @@ data class Unsent(
             return
         }
         val kept = kept(blog, notes)
-        if (kept != null && kept.title == title && kept.tags == tags && kept.text == text && kept.receipt == receipt && kept.from == from) return
+        if (kept != null && kept.title == title && kept.tags == tags && kept.series.orEmpty() == series.orEmpty() && kept.text == text && kept.receipt == receipt && kept.from == from) return
         notes.write(key(blog), EngineJson.encodeToString(serializer(), this))
     }
 
@@ -105,7 +107,7 @@ data class Unsent(
          */
         fun forget(blog: String, sent: Unsent, notes: Notes) {
             val kept = kept(blog, notes) ?: return
-            if (kept.title == sent.title && kept.tags == sent.tags && kept.text == sent.text) forget(blog, notes)
+            if (kept.title == sent.title && kept.tags == sent.tags && kept.series.orEmpty() == sent.series.orEmpty() && kept.text == sent.text) forget(blog, notes)
         }
 
         /**

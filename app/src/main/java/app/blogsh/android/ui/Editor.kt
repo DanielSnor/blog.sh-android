@@ -141,6 +141,12 @@ fun PaperEditor(
     state: EditorState, minHeight: Dp = 220.dp, enabled: Boolean = true,
     /** The text as the blog has it, where the post came from there. */
     original: String? = null,
+    /**
+     * A height asked of the editor by what stands beside it -- the
+     * original beside a translation -- instead of what the text asks.
+     * Held while no keyboard is up; with one up, the text keeps above it.
+     */
+    height: Dp? = null,
 ) {
     var whole by remember { mutableStateOf(false) }
     SideEffect { state.original = original }
@@ -177,6 +183,7 @@ fun PaperEditor(
     } else {
         maxOf(least, page.height * 0.5f)
     }
+    val held = if (keyboardUp) null else height?.let { maxOf(minHeight, it) }
     Column {
         EditorKeys(state, Symbols.arrowUpLeftAndArrowDownRight, stringResource(R.string.editor_whole)) { whole = true }
         BasicTextField(
@@ -188,7 +195,7 @@ fun PaperEditor(
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
             modifier = Modifier.fillMaxWidth().padding(top = 10.dp)
                 .onGloballyPositioned { top = it.positionInWindow().y.roundToInt().toFloat() }
-                .heightIn(min = minOf(minHeight, room), max = room)
+                .heightIn(min = held ?: minOf(minHeight, room), max = held ?: room)
                 .onFocusChanged {
                     focused = it.isFocused
                     if (it.isFocused) state.touched = true
@@ -357,15 +364,37 @@ fun TagSuggestions(text: String, onText: (String) -> Unit, modifier: Modifier = 
     if (offered.isEmpty()) return
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         for (tag in offered) {
-            Pressable({ onText((done + tag.name).joinToString(", ") + ", ") }) {
-                Row(
-                    Modifier.border(1.dp, Theme.line, CircleShape).padding(horizontal = 10.dp, vertical = 5.dp),
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                ) {
-                    Text(tag.name, color = Theme.ink, style = mono(11f, bold = false).copy(letterSpacing = 0.4.sp))
-                    Text("${tag.count}", color = Theme.muted, style = mono(11f, bold = false).copy(letterSpacing = 0.4.sp))
-                }
-            }
+            SuggestionPill(tag.name, tag.count) { onText((done + tag.name).joinToString(", ") + ", ") }
+        }
+    }
+}
+
+/**
+ * The same row under the series field. A post is in one series: the
+ * chosen one takes the whole field.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun SeriesSuggestions(text: String, onText: (String) -> Unit, modifier: Modifier = Modifier) {
+    val offered = TagStore.suggestSeries(text)
+    if (offered.isEmpty()) return
+    FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        for (one in offered) {
+            SuggestionPill(one.name, one.count) { onText(one.name) }
+        }
+    }
+}
+
+/** A name offered under a field, with how often the blog has used it. */
+@Composable
+private fun SuggestionPill(name: String, count: Int, choose: () -> Unit) {
+    Pressable(choose) {
+        Row(
+            Modifier.border(1.dp, Theme.line, CircleShape).padding(horizontal = 10.dp, vertical = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
+            Text(name, color = Theme.ink, style = mono(11f, bold = false).copy(letterSpacing = 0.4.sp))
+            Text("$count", color = Theme.muted, style = mono(11f, bold = false).copy(letterSpacing = 0.4.sp))
         }
     }
 }

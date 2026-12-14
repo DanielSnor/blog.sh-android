@@ -16,4 +16,5 @@
     <string name="android_newest_version">Das ist die neueste Version.</string>
     <string name="android_no_release_yet">Bisher ist keine Version erschienen.</string>
     <string name="android_could_not_ask_github">GitHub war nicht zu erreichen. Ist das Gerät mit einem Netz verbunden?</string>
+    <string name="android_no_common_cipher">Der Server %1$s hat geantwortet, aber er und die App konnten sich nicht auf eine Verschlüsselung einigen. Die App kennt die Chiffren chacha20-poly1305, aes-gcm und aes-ctr, die Schlüsselaustauschverfahren curve25519-sha256, ecdh-sha2-nistp256, 384 und 521 und diffie-hellman-group14 bis 18 mit SHA-2, die Prüfsummen hmac-sha2-256 und 512 und einen Serverschlüssel vom Typ ed25519, ecdsa oder rsa.</string>
 </resources>

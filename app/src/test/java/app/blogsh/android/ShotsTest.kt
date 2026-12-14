@@ -550,6 +550,24 @@ class ShotsTest(private val look: Look) {
         shot("translate-not-editable", MenuEntry.Post) { TranslateScreen("dobehnuto", "en") }
     }
 
+    /**
+     * A long original beside its translation, a tablet held across: the
+     * editor is as tall as the original's box, bottoms level.
+     */
+    @Test
+    fun aTranslationOfALongOriginal() {
+        val original = (1..24).joinToString("\\n\\n") { "Kilometr $it kolem rybníka, mlha nad vodou." }
+        val long = """{"ok":true,"post":{"slug":"dobehnuto","lang":"en","title":"Finished","written":false,""" +
+            """"text":"---\ntitle:\n---\n\n","original":"---\ntitle: Doběhnuto\n---\n\n$original",""" +
+            """"media":[],"preview":"/draft/5dddc3f0aa0a4195/dobehnuto/","base":"abc","editable":true}}"""
+        Engine.stand = { args -> if (args.firstOrNull() == "translate") long.toByteArray() else answer(args) }
+        // Down to where the two boxes end.
+        shot("translate-long-original", MenuEntry.Post, then = {
+            val app = RuntimeEnvironment.getApplication()
+            compose.onNodeWithText(app.getString(R.string.preview), ignoreCase = true).performScrollTo()
+        }) { TranslateScreen("dobehnuto", "en") }
+    }
+
     /** The practice blog, open: it answers for itself, with no server asked. */
     private fun practice() {
         for (blog in Blogs.all) Blogs.remove(blog.id)

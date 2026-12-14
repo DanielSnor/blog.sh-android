@@ -18,6 +18,7 @@ import net.schmizz.sshj.SSHClient
 import net.schmizz.sshj.common.Buffer
 import net.schmizz.sshj.common.Ed25519KeyFactory
 import net.schmizz.sshj.common.KeyType
+import net.schmizz.sshj.transport.TransportException
 import net.schmizz.sshj.transport.verification.HostKeyVerifier
 import net.schmizz.sshj.userauth.UserAuthException
 import net.schmizz.sshj.userauth.keyprovider.KeyProvider
@@ -56,6 +57,12 @@ sealed class EngineError : Exception() {
      */
     class Unreachable(val server: String, val detail: String) : EngineError()
 
+    /**
+     * The server answered, and it and the app have no cipher, key
+     * exchange, checksum or kind of server key in common.
+     */
+    class NoCommonCipher(val server: String) : EngineError()
+
     /** Where on the way to the engine it broke, for the message that says so. */
     class Stage(val stage: String, val error: Throwable) : EngineError()
 
@@ -72,9 +79,21 @@ sealed class EngineError : Exception() {
                 is Refused -> if (refusal.error == "ambiguous_slug") Spoken.say(Word.two_posts_in_different_years_share_this) else refusal.words
                 is Unreadable -> Spoken.say(Word.the_engine_did_not_answer_as_data, text)
                 is Unreachable -> Spoken.say(Word.the_server_did_not_answer_is_this, server)
+                is NoCommonCipher -> Spoken.say(Word.android_no_common_cipher, server)
                 is Stage -> "$stage: ${error.message ?: error.javaClass.simpleName}"
             }
         }
+
+    companion object {
+        /**
+         * What the SSH library throws where one side offers nothing the
+         * other knows. It gives that no reason code of its own, so it is
+         * told by its words.
+         */
+        fun isDisagreement(error: Throwable): Boolean = generateSequence(error) { it.cause }.take(8).any {
+            it is TransportException && it.message?.startsWith("Unable to reach a settlement") == true
+        }
+    }
 }
 
 /** One file of a delivery: a bare name and its bytes. */
@@ -384,6 +403,8 @@ object Engine {
                 line.take(door)
             } catch (e: Throwable) {
                 if (e is EngineError.Unreachable) Reach.shared.nothing(server)
+                // It answered, whatever came of it: not out of reach.
+                if (e is EngineError.NoCommonCipher) Reach.shared.heard(server)
                 // Whose key it was is known here, not where the connection is opened.
                 if (e is EngineError.KeyNotKnown && settings.paired) throw EngineError.KeyNotKnown(paired = true)
                 throw e
@@ -428,6 +449,7 @@ object Engine {
             if (e is UserAuthException) throw EngineError.KeyNotKnown()
             if (e is CancellationException) throw e
             trust.changed?.let { throw EngineError.HostKeyChanged(it) }
+            if (EngineError.isDisagreement(e)) throw EngineError.NoCommonCipher(door.host)
             throw EngineError.Unreachable(door.host, e.toString())
         }
         return ssh

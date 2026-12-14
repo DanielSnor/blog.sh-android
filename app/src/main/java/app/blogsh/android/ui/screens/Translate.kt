@@ -22,6 +22,13 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import kotlin.math.abs
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.WindowInsets
 import app.blogsh.android.R
 import app.blogsh.android.model.ActionAnswer
 import app.blogsh.android.model.AutoTranslation
@@ -120,6 +127,27 @@ fun TranslateScreen(slug: String, lang: String) {
     val roomBeside = LocalLayout.current == Layout.Columns
     // The original beside the text: chosen, and with the room for it.
     val besides = roomBeside && Reading.shared.sideBySide
+
+    // Beside each other, the editor is as tall as the original's box,
+    // bottoms level: the two texts are read side by side down the page,
+    // and the page moves both. Measured in pixels, each in its column,
+    // which share their top.
+    var originalBottom by remember { mutableStateOf(0f) }
+    var editorTop by remember { mutableStateOf(0f) }
+    var editorBox by remember { mutableStateOf(0) }
+    var editorHeight by remember { mutableStateOf<Dp?>(null) }
+    val editorLeast = 280.dp
+    val density = LocalDensity.current
+    val keyboardUp = WindowInsets.ime.getBottom(density) > 0
+    LaunchedEffect(besides, keyboardUp, originalBottom, editorTop, editorBox) {
+        if (!besides || keyboardUp || originalBottom <= 0f || editorBox <= 0) return@LaunchedEffect
+        with(density) {
+            val least = editorLeast.toPx()
+            val now = maxOf(least, (editorHeight ?: editorLeast).toPx())
+            val wanted = maxOf(least, originalBottom - editorTop - (editorBox - now))
+            if (abs(wanted - now) > 1f) editorHeight = wanted.toDp()
+        }
+    }
 
     val languageName = remember(lang) { Locale.forLanguageTag(lang).getDisplayLanguage(Locale.getDefault()).ifEmpty { lang } }
     val text = state.text
@@ -297,9 +325,17 @@ fun TranslateScreen(slug: String, lang: String) {
                     }
                     // Apart from the translator's key and what it said, as the
                     // preview's key is apart from the editor below it.
-                    Plate(if (machine?.offered == true) Modifier.gap(14) else Modifier) {
+                    Plate(
+                        (if (machine?.offered == true) Modifier.gap(14) else Modifier)
+                            .onGloballyPositioned { editorTop = it.positionInParent().y; editorBox = it.size.height },
+                    ) {
                         // Left alone while a save or the translator is on its way.
-                        row { PaperEditor(state, minHeight = 280.dp, enabled = post.editable && !saving && !translating, original = post.text) }
+                        row {
+                            PaperEditor(
+                                state, minHeight = editorLeast, enabled = post.editable && !saving && !translating, original = post.text,
+                                height = if (besides) editorHeight ?: editorLeast else null,
+                            )
+                        }
                     }
                 }
 
@@ -308,7 +344,7 @@ fun TranslateScreen(slug: String, lang: String) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Theme.gutter), verticalAlignment = Alignment.Top) {
                         Column(Modifier.weight(1f)) {
                             SectionLabel(stringResource(R.string.the_original))
-                            Plate {
+                            Plate(Modifier.onGloballyPositioned { originalBottom = it.positionInParent().y + it.size.height }) {
                                 arrangement()
                                 original()
                             }

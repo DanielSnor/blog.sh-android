@@ -107,7 +107,7 @@ object Markdown {
      * back and which is sent again -- and answers with the post it
      * already wrote instead of writing a second.
      */
-    fun frontMatter(title: String, tags: String, publish: Boolean = false, receipt: String? = null): String {
+    fun frontMatter(title: String, tags: String, publish: Boolean = false, receipt: String? = null, series: String? = null): String {
         val lines = mutableListOf<String>()
         val cleanTitle = title.trim()
             // Unwrapped only where the whole title is wrapped once: a title
@@ -129,6 +129,9 @@ object Markdown {
             }
             .filter { it.isNotEmpty() }
         if (cleanTags.isNotEmpty()) lines.add("tags: " + cleanTags.joinToString(", "))
+        // The engine reads the line as it stands, to its end.
+        val cleanSeries = (series ?: "").lines().joinToString(" ").trim()
+        if (cleanSeries.isNotEmpty()) lines.add("series: $cleanSeries")
         if (publish) lines.add("publish: yes")
         if (receipt != null && Receipt.isOne(receipt)) lines.add("receipt: $receipt")
         return if (lines.isEmpty()) "" else "---\n" + lines.joinToString("\n") + "\n---\n\n"
@@ -143,9 +146,9 @@ object Markdown {
         java.time.OffsetDateTime.ofInstant(java.time.Instant.ofEpochSecond(Math.floorDiv(moment, 1000L)), zone)
             .format(java.time.format.DateTimeFormatter.ISO_OFFSET_DATE_TIME)
 
-    fun file(title: String, tags: String, body: String, publish: Boolean = false, receipt: String? = null): String {
+    fun file(title: String, tags: String, body: String, publish: Boolean = false, receipt: String? = null, series: String? = null): String {
         val text = body.trim()
-        val header = frontMatter(title, tags, publish, receipt)
+        val header = frontMatter(title, tags, publish, receipt, series)
         // A body that itself opens with --- would be read as a header.
         val guarded = if (header.isEmpty() && text.startsWith("---")) "---\n---\n\n" else header
         return guarded + text + "\n"

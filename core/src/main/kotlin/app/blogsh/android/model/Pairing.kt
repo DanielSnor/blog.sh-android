@@ -192,6 +192,12 @@ sealed class PairingError : Exception() {
      */
     data class Unreachable(val said: String) : PairingError()
 
+    /**
+     * The machine answered, and nothing could be agreed with it about
+     * the encryption; see `EngineError.NoCommonCipher`.
+     */
+    data object NoCommonCipher : PairingError()
+
     /** The engine said no for a reason of its own; its sentence, and the engine's word for the reason. */
     data class Refused(val words: String, val error: String? = null) : PairingError()
 
@@ -276,6 +282,7 @@ object Pairing {
             } catch (e: Exception) {
                 // The check of the server's key fails the connection from inside.
                 if (trust.refused) throw PairingError.WrongServer
+                if (EngineError.isDisagreement(e)) throw PairingError.NoCommonCipher
                 throw PairingError.Unreachable(e.toString())
             }
             val request = buildJsonObject {

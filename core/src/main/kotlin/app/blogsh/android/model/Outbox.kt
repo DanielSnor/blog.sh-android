@@ -31,6 +31,9 @@ class Outbox(
         /** Still waits: the server could not be reached, or another post is on its way. */
         data object Waits : Outcome()
 
+        /** Still waits, for a reason of the server's that no screen says by itself; its words. */
+        data class Held(val words: String) : Outcome()
+
         /** The blog said no, or the delivery broke on the way; its words. */
         data class Refused(val words: String) : Outcome()
     }
@@ -54,6 +57,8 @@ class Outbox(
         } catch (e: Throwable) {
             if (e.isCalledOff) return Outcome.Waits
             if (e is EngineError.Unreachable) return Outcome.Waits
+            // Nothing got as far as the blog: the post is not to blame.
+            if (e is EngineError.NoCommonCipher) return Outcome.Held(e.said)
             // The blog is taking another delivery, or building, or gave up
             // on a delivery that stalled on the way: nothing of this one
             // was kept, and it is not a no to the post -- it waits, and
@@ -93,7 +98,7 @@ class Outbox(
                         // Nobody sent this one by hand: said until it was seen.
                         WaitingRoom.noteArrived(Arrival(title = post.headline, slug = outcome.slug, at = Now.instant().toEpochMilli()), blog, home())
                     }
-                    Outcome.Waits -> return sent
+                    Outcome.Waits, is Outcome.Held -> return sent
                     is Outcome.Refused -> continue
                 }
             }

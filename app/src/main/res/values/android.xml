@@ -17,4 +17,5 @@
     <string name="android_newest_version">This is the newest version.</string>
     <string name="android_no_release_yet">No version has been released yet.</string>
     <string name="android_could_not_ask_github">GitHub could not be asked. Is this device on a network?</string>
+    <string name="android_no_common_cipher">The server %1$s answered, but it and the app could not agree on the encryption. The app knows the ciphers chacha20-poly1305, aes-gcm and aes-ctr, the key exchanges curve25519-sha256, ecdh-sha2-nistp256, 384 and 521 and diffie-hellman-group14 to 18 with SHA-2, the checksums hmac-sha2-256 and 512, and a server key of the kind ed25519, ecdsa or rsa.</string>
 </resources>

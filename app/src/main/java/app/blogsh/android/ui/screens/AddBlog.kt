@@ -109,6 +109,7 @@ fun AddBlogSheet(initialCode: String = "", into: Blog? = null, onBack: () -> Uni
         // Said as what to check, not as what the network library reported.
         is PairingError.Unreachable -> context.getString(R.string.the_server_did_not_answer_is_this, code.host)
         is PairingError.Refused -> context.getString(R.string.the_blog_said_no, why.words)
+        PairingError.NoCommonCipher -> context.getString(R.string.android_no_common_cipher, code.host)
         PairingError.NoKey -> noKey
     }
 

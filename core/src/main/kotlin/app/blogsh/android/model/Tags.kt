@@ -13,6 +13,12 @@ import java.time.Instant
 data class TagUse(val name: String, val count: Int, val recent: Int)
 
 /**
+ * A series the blog has: how many posts are in it, drafts and the queue
+ * among them, and the date of the latest.
+ */
+data class SeriesUse(val name: String, val count: Int, val last: Instant)
+
+/**
  * The tags the blog has used, offered as the author types -- the mechanism
  * of the /write/ page, rule for rule. There the build hands the counts out
  * in site.js; here they are counted from the rows `list` answers with, the
@@ -21,11 +27,15 @@ data class TagUse(val name: String, val count: Int, val recent: Int)
 object TagStore {
     var tags by mutableStateOf(emptyList<TagUse>())
         private set
+    /** The series, the one written into last first. */
+    var series by mutableStateOf(emptyList<SeriesUse>())
+        private set
     private var asked = false
 
     /** Another blog is open: its tags are not this one's. */
     fun reset() {
         tags = emptyList()
+        series = emptyList()
         asked = false
     }
 
@@ -47,6 +57,29 @@ object TagStore {
     fun take(posts: List<PostRow>, now: Instant = Now.instant()) {
         asked = true
         tags = counted(posts, now)
+        series = countedSeries(posts)
+    }
+
+    // Every state counts here: a series being queued up is the one most
+    // likely to be written into next.
+    fun countedSeries(posts: List<PostRow>): List<SeriesUse> =
+        posts.filter { !it.series.isNullOrEmpty() }.groupBy { it.series!! }
+            .map { (name, rows) -> SeriesUse(name, rows.size, rows.maxOf { engineInstant(it.date) ?: Instant.MIN }) }
+            .sortedWith(compareByDescending<SeriesUse> { it.last }.thenBy { it.name.lowercase() })
+
+    /**
+     * With nothing typed, the series written into last; with something,
+     * those beginning with it and then those holding it. A post is in one
+     * series, so there is nothing "taken" -- and nothing to offer for the
+     * one already typed out in full.
+     */
+    fun suggestSeries(typed: String, limit: Int = 5, from: List<SeriesUse> = series): List<SeriesUse> {
+        val query = typed.trim(' ', '\t').lowercase()
+        if (query.isEmpty()) return from.take(limit)
+        if (from.any { it.name.lowercase() == query }) return emptyList()
+        val starts = from.filter { it.name.lowercase().startsWith(query) }
+        val holds = from.filter { !it.name.lowercase().startsWith(query) && it.name.lowercase().contains(query) }
+        return (starts + holds).take(limit)
     }
 
     fun counted(posts: List<PostRow>, now: Instant = Now.instant()): List<TagUse> {

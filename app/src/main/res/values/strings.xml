@@ -143,6 +143,7 @@
     <string name="mode">Mode</string>
     <string name="moved">Moved</string>
     <string name="muted_text">Muted text</string>
+    <string name="name_of_the_series">Name of the series.</string>
     <string name="near_enough_not_exact_the_blog_itself">Near enough, not exact: the blog itself renders the post, and the draft\'s preview after sending is the real thing.</string>
     <string name="new_post">New post</string>
     <string name="new_slug">New slug</string>
@@ -325,6 +326,7 @@
     <string name="the_schedule_is_cancelled_the_post_is">The schedule is cancelled; the post is a draft again.</string>
     <string name="the_scheduled_post_queue">The scheduled-post queue</string>
     <string name="the_sentences_are_the_blog_s_own">The sentences are the blog\'s own — in this app\'s language where the blog\'s engine has it, in the blog\'s otherwise. Nothing is repaired from here.</string>
+    <string name="the_server_answered_but_it_and_the">The server %1$s answered, but it and the app could not agree on the encryption. The app knows the ciphers aes256-gcm, aes128-gcm and aes128-ctr, the key exchanges curve25519-sha256, ecdh-sha2-nistp256, 384 and 521 and diffie-hellman-group14-sha256, and a server key of the kind ed25519 or ecdsa.</string>
     <string name="the_server_did_not_answer_is_this">The server %1$s did not answer. Is this device on a network the server can be reached from?</string>
     <string name="the_server_closed_the_connection_without_an">The server closed the connection without an answer.</string>
     <string name="the_server_does_not_know_this_blog_2">The server does not know this blog\'s key. The blog was connected by a code; pair it again in its settings.</string>

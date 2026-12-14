@@ -45,13 +45,15 @@ data class Waiting(
      * or an app stopped, would otherwise take them along.
      */
     val held: Boolean? = null,
+    /** Optional for the posts already waiting, which have none. */
+    val series: String? = null,
 ) {
     /** One picture or video, as the post names it. */
     @Serializable
     data class Piece(val name: String, val video: Boolean = false, val width: Int = 0, val height: Int = 0, val converted: Boolean = true)
 
     /** What to call it where it is listed, as the post being written is called. */
-    val headline: String get() = Unsent(title, tags, text).headline
+    val headline: String get() = Unsent(title, tags, text, series = series).headline
 }
 
 /**
@@ -185,7 +187,7 @@ object WaitingRoom {
     fun delivery(post: Waiting, blog: String, home: File = this.home): List<DeliveryFile> {
         val place = place(post.id, blog, home)
         val files = post.pieces.map { DeliveryFile(it.name, file(it.name, "media", place).readBytes()) }
-        val markdown = Markdown.file(post.title, post.tags, post.text, receipt = post.receipt)
+        val markdown = Markdown.file(post.title, post.tags, post.text, receipt = post.receipt, series = post.series)
         return files + DeliveryFile(Markdown.fileName(post.title, post.text), markdown.toByteArray(Charsets.UTF_8))
     }
 

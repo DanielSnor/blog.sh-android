@@ -176,8 +176,9 @@ object TextFile {
         val lines = read.body.split("\n")
         val first = lines.first()
         if (!first.startsWith("# ")) return read
-        // The closing marks of the heading's other spelling: `# Title #`.
-        val title = first.drop(2).trim().trimEnd('#').trim()
+        // The closing marks of the heading's other spelling, `# Title #`, are
+        // marks only with a space before them: `C#` is a word.
+        val title = first.drop(2).trim().replace(Regex("(^|[ \t]+)#+$"), "")
         if (title.isEmpty()) return read
         return read.copy(title = title, body = lines.drop(1).joinToString("\n").trim(), fromHeading = true)
     }

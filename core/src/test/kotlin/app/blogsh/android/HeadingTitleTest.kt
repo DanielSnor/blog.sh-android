@@ -22,6 +22,12 @@ class HeadingTitleTest {
     }
 
     @Test
+    fun aHashThatEndsAWordIsTheWords() {
+        assertEquals("Úvod do C#", TextFile.read("# Úvod do C#\ntext").title)
+        assertEquals("F# a C#", TextFile.read("# F# a C# ##\ntext").title)
+    }
+
+    @Test
     fun otherLinesAreNoTitle() {
         for (text in listOf("## Podnadpis\ntext", "#hashtag a text\ntext", "Úvod\n\n# Později\ntext", "#\ntext", "# #\ntext")) {
             val read = TextFile.read(text)

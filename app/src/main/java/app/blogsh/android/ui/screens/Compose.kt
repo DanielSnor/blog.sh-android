@@ -7,6 +7,8 @@ import app.blogsh.android.ui.Picked
 import app.blogsh.android.ui.rememberTextFilePicker
 import app.blogsh.android.ui.readTextFile
 import app.blogsh.android.ui.rememberHost
+import app.blogsh.android.ui.LocalShown
+import app.blogsh.android.model.SharedText
 import app.blogsh.android.ui.copyText
 import app.blogsh.android.ui.DoneRow
 import app.blogsh.android.ui.stringResource
@@ -220,6 +222,29 @@ fun ComposeScreen() {
         }
     }
 
+    // A text taken in: its header, or the heading it opened with, fills
+    // the title, the tags and the series where the form has none; all the
+    // rest goes into the text, in paragraphs of its own.
+    fun put(read: TextFile.Read, into: (String) -> Unit) {
+        // A heading that has no title to go to is a heading of the text.
+        val body = read.textFor(title)
+        title = read.filling(title, read.title)
+        tags = read.filling(tags, read.tags)
+        series = read.filling(series, read.series)
+        if (body.isNotEmpty()) into(body)
+    }
+
+    // Markdown pasted whole into an empty form names itself.
+    state.onTyped = { before ->
+        val read = if (title.isBlank()) TextFile.arrival(before, state.text) else null
+        if (read != null) {
+            title = read.filling(title, read.title)
+            tags = read.filling(tags, read.tags)
+            series = read.filling(series, read.series)
+            state.set(read.body)
+        }
+    }
+
     // A text from a file: all of it into the text, where the caret is
     // and as paragraphs of its own -- what is written already stays. A
     // header the file opens with fills the title and the tags where the
@@ -228,10 +253,7 @@ fun ComposeScreen() {
         untaken = null
         try {
             val read = readTextFile(context, file)
-            title = read.filling(title, read.title)
-            tags = read.filling(tags, read.tags)
-            series = read.filling(series, read.series)
-            if (read.body.isNotEmpty()) state.insertParagraph(read.body)
+            put(read, state::insertParagraph)
         } catch (e: TextFile.NotTaken) {
             untaken = e.why.words
         }
@@ -418,6 +440,49 @@ fun ComposeScreen() {
     fun forget() {
         made = null
         copied = null
+    }
+
+    // ---- Shared from another app
+
+    // A text shared into the app goes into an empty form as it is; into
+    // one with words in it only when the reader says how.
+    var asking by remember { mutableStateOf<SharedText?>(null) }
+
+    fun take(shared: SharedText) {
+        forget()
+        // At the end of what is written, wherever the caret stands.
+        put(shared.read) { state.set(Kept.placed(it, state.text, null).text) }
+    }
+
+    val shown = LocalShown.current
+    LaunchedEffect(Desk.shared, busy, shown) {
+        val shared = Desk.shared
+        if (shared == null || asking != null || busy || !shown) return@LaunchedEffect
+        if (listOf(title, tags, series, state.text).any { it.isNotBlank() } || shots.isNotEmpty()) {
+            asking = shared
+        } else {
+            take(shared)
+            Desk.settleShared()
+        }
+    }
+    asking?.let { shared ->
+        Asks(
+            stringResource(R.string.a_text_was_shared_with_the_app),
+            stringResource(R.string.there_are_words_in_the_form_already),
+            listOf(
+                Choice(stringResource(R.string.add_it_to_the_end_of_the)) { take(shared) },
+                Choice(stringResource(R.string.replace_what_is_written), danger = true) {
+                    startEmpty()
+                    take(shared)
+                },
+            ),
+            cancel = stringResource(R.string.let_go_of_the_shared_text),
+            // Put away without a word: the text is let go of, as the last choice says.
+            onDismiss = {
+                asking = null
+                Desk.settleShared()
+            },
+        )
     }
 
     // Neither ends with the form: a post on its way arrives, and is

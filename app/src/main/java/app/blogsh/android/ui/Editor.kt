@@ -82,6 +82,15 @@ class EditorState(text: String = "") {
      */
     var original: String? = null
 
+    /** Told what the text was before the keyboard, or a paste, changed it. */
+    var onTyped: ((before: String) -> Unit)? = null
+
+    fun typed(changed: TextFieldValue) {
+        val before = value.text
+        value = changed
+        if (changed.text != before) onTyped?.invoke(before)
+    }
+
     /**
      * The writing has stopped: code gets code's quotes. One mark stands
      * for one, so the caret stays where it is.
@@ -188,7 +197,7 @@ fun PaperEditor(
         EditorKeys(state, Symbols.arrowUpLeftAndArrowDownRight, stringResource(R.string.editor_whole)) { whole = true }
         BasicTextField(
             value = state.value,
-            onValueChange = { state.value = it },
+            onValueChange = { state.typed(it) },
             enabled = enabled,
             textStyle = mono(15f, bold = false).copy(color = Theme.ink, lineHeight = 21.sp),
             cursorBrush = SolidColor(Theme.accent),
@@ -229,7 +238,7 @@ fun WritingScreen(state: EditorState, onClose: () -> Unit) {
                 Hairline()
                 BasicTextField(
                     value = state.value,
-                    onValueChange = { state.value = it },
+                    onValueChange = { state.typed(it) },
                     textStyle = mono(16f, bold = false).copy(color = Theme.ink, lineHeight = 24.sp),
                     cursorBrush = SolidColor(Theme.accent),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),

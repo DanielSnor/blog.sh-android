@@ -73,6 +73,7 @@ import app.blogsh.android.model.Outbox
 import app.blogsh.android.model.QueueAnswer
 import app.blogsh.android.model.QueueRow
 import app.blogsh.android.model.Reach
+import app.blogsh.android.model.SharedInbox
 import app.blogsh.android.model.Spoken
 import app.blogsh.android.model.say
 import app.blogsh.android.model.StatsAnswer
@@ -398,7 +399,9 @@ fun HomeScreen(state: HomeState) {
     }
     // Back in front with a server that was silent: asked again,
     // unprompted -- the device has most likely been somewhere else.
+    var resumed by remember { mutableStateOf(0) }
     LifecycleResumeEffect(Unit) {
+        resumed += 1
         if (Reach.shared.isOffline(Blogs.current) && !state.loading) scope.launch { state.load() }
         onPauseOrDispose {}
     }
@@ -657,6 +660,21 @@ fun HomeScreen(state: HomeState) {
             }
             }
         }
+    }
+
+    // A text another app shared goes into the New post form, the next one
+    // when that one is settled. Not before a blog is open: the form keeps
+    // what is written for a blog.
+    LaunchedEffect(resumed, Desk.shared == null, Blogs.currentId) {
+        if (Blogs.currentId == null || !SharedInbox.handOn()) return@LaunchedEffect
+        showingSettings = false
+        showingBlogs = false
+        showingWaiting = false
+        Incoming.code = null
+        // A form of the open blog, and the only one: what another had in
+        // it is kept, and comes back with it.
+        nav.home()
+        open(MenuEntry.Add)
     }
 
     // A code read elsewhere opens the app with it: the way in for a blog,

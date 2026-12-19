@@ -309,6 +309,20 @@ object Desk {
     var writes by mutableIntStateOf(0)
         private set
 
+    /** A text another app shared, waiting for the New post form to take it. */
+    var shared by mutableStateOf<SharedText?>(null)
+        private set
+
+    fun receive(text: SharedText) {
+        shared = text
+    }
+
+    /** The form has put it in, or has been told to let it go. */
+    fun settleShared() {
+        shared?.file?.delete()
+        shared = null
+    }
+
     fun wrote() {
         writes += 1
     }

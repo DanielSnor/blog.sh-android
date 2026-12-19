@@ -12,21 +12,38 @@ import java.nio.charset.CodingErrorAction
  * once -- which was carried over through the clipboard until now. The
  * file is read and left as it is; nothing goes back into it.
  *
- * All of it is the post's text: a title is not guessed from its first
- * line. Only where the file opens with a header between two `---` are
- * its `title` and `tags` read out, for the form's own fields, and the
+ * Where the file opens with a header between two `---`, its `title`,
+ * `tags` and `series` are read out, for the form's own fields, and the
  * rest of the header is left behind -- the form writes the header the
- * blog gets, and the blog reads one.
+ * blog gets, and the blog reads one. Where there is no title there, a
+ * heading of the first level that opens the text is the title. Anything
+ * else is the post's text: a title is not guessed from a line that is
+ * not a heading.
  */
 object TextFile {
     /** What was read: the text, and what a header said of it. */
-    data class Read(val title: String? = null, val tags: String? = null, val body: String, val series: String? = null) {
+    data class Read(
+        val title: String? = null, val tags: String? = null, val body: String, val series: String? = null,
+        /**
+         * The title was a heading of the text, taken out of it, and not a
+         * line of a header: where it cannot go to a title that is written
+         * already, it goes back where it stood.
+         */
+        val fromHeading: Boolean = false,
+    ) {
         /**
          * What a field of the form holds once the file was taken: a
          * field written in is left as it is, an empty one takes what
          * the header said.
          */
         fun filling(field: String, said: String?): String = if (field.isBlank() && said != null) said else field
+
+        /** What goes into the text of a form whose title field holds this. */
+        fun textFor(written: String): String = when {
+            !fromHeading || title == null || written.isBlank() -> body
+            body.isEmpty() -> "# $title"
+            else -> "# $title\n\n$body"
+        }
     }
 
     enum class Failure(private val sentence: Word) {
@@ -141,9 +158,40 @@ object TextFile {
         val lines = text.split("\n")
         fun isFence(line: String) = line.trim(' ', '\t') == "---"
         val end = if (isFence(lines.first())) lines.drop(1).indexOfFirst(::isFence) + 1 else 0
-        if (end <= 0) return Read(body = text.trim())
+        if (end <= 0) return headed(Read(body = text.trim()))
         val header = lines.subList(1, end)
-        return Read(title(header), tags(header), lines.drop(end + 1).joinToString("\n").trim(), series(header))
+        return headed(Read(title(header), tags(header), lines.drop(end + 1).joinToString("\n").trim(), series(header)))
+    }
+
+    /**
+     * A text that opens with a heading of the first level -- `# Title`,
+     * nothing before it but blank lines -- names itself: the heading is
+     * the title and is gone from the text, so that it is not printed twice
+     * once the blog sets the title above it. A title the header gave
+     * stands; the heading is then part of the text. A heading of a lower
+     * level, and a `#` that no space follows (a hashtag), are not titles.
+     */
+    private fun headed(read: Read): Read {
+        if (read.title != null) return read
+        val lines = read.body.split("\n")
+        val first = lines.first()
+        if (!first.startsWith("# ")) return read
+        // The closing marks of the heading's other spelling: `# Title #`.
+        val title = first.drop(2).trim().trimEnd('#').trim()
+        if (title.isEmpty()) return read
+        return read.copy(title = title, body = lines.drop(1).joinToString("\n").trim(), fromHeading = true)
+    }
+
+    /**
+     * What a text that came whole into an empty form holds, where it is
+     * Markdown that names itself: pasted, it fills the form's fields as a
+     * file does. Null for a text that came letter by letter (a single
+     * character), into a form that had words in it, or that names nothing.
+     */
+    fun arrival(before: String, now: String): Read? {
+        if (before.isNotBlank() || now.length <= 1) return null
+        val read = read(now)
+        return read.takeIf { it.title != null || it.tags != null || it.series != null }
     }
 
     /** What stands after `key:` on its own line of the header, and where. */

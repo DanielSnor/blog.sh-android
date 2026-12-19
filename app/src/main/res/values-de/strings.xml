@@ -27,6 +27,7 @@
     <string name="a_row_opens_its_post_swiped_to">Ein Tipp auf die Zeile öffnet den Beitrag. Zur Seite gewischt wird er verschoben, veröffentlicht oder aus dem Plan genommen; gehalten bietet die Zeile all das an — und lässt sich an eine andere Stelle der Warteschlange tragen.</string>
     <string name="a_row_restores_its_post_tap_it">Ein Tipp auf die Zeile stellt den Beitrag wieder her; die App fragt vorher.</string>
     <string name="a_text_from_a_file_goes_in">Ein Text aus einer Datei kommt dorthin, wo die Einfügemarke steht, und die Datei bleibt, wie sie ist. Absätze trennt darin eine Leerzeile.</string>
+    <string name="a_text_was_shared_with_the_app">Ein Text wurde mit der App geteilt.</string>
     <string name="accent">Hervorhebung</string>
     <string name="actions">Aktionen</string>
     <string name="add_a_blog">Blog hinzufügen</string>
@@ -34,6 +35,7 @@
     <string name="add_a_text_from_a_file">Text aus einer Datei hinzufügen</string>
     <string name="add_as_another_blog">Als weiteren Blog hinzufügen</string>
     <string name="add_from_files">Aus Dateien hinzufügen</string>
+    <string name="add_it_to_the_end_of_the">Ans Ende des Textes anhängen</string>
     <string name="an_unlisted_post_keeps_its_address_and">Ein ungelisteter Beitrag behält seine Adresse, verschwindet aber aus Listen, Feeds, Sitemap und Suche. Die beiden darunter haben einen dritten Zustand: wie es die Website hält.</string>
     <string name="announce">Ankündigen</string>
     <string name="announce_2">„%1$s“ ankündigen?</string>
@@ -131,6 +133,7 @@
     <string name="kept_on_the_device_it_goes_to">Auf dem Gerät behalten. Er geht als Entwurf an den Blog, sobald der Server antwortet.</string>
     <string name="key">Schlüssel</string>
     <string name="language">Sprache</string>
+    <string name="let_go_of_the_shared_text">Den geteilten Text verwerfen</string>
     <string name="light">Hell</string>
     <string name="link">Link</string>
     <string name="list">Liste</string>
@@ -225,6 +228,7 @@
     <string name="rename_slug">Slug umbenennen</string>
     <string name="renamed">Umbenannt: %1$s</string>
     <string name="replace">Ersetzen</string>
+    <string name="replace_what_is_written">Das Geschriebene ersetzen</string>
     <string name="replace_what_is_written_here_with_the">Was hier steht, durch den Text des Übersetzers ersetzen? Gespeichert wird erst, wenn du speicherst.</string>
     <string name="reschedule">Umplanen</string>
     <string name="rescheduled">Umgeplant</string>
@@ -344,6 +348,7 @@
     <string name="the_time_offered_is_the_next_free">Die angebotene Zeit ist der nächste freie Slot.</string>
     <string name="the_translator_on_the_server_is_at">Der Übersetzer auf dem Server arbeitet. Das kann eine Minute oder länger dauern, und gespeichert wird erst, wenn du speicherst.</string>
     <string name="the_translator_s_text_read_it_before">Der Text des Übersetzers. Lies ihn, bevor du ihn speicherst.</string>
+    <string name="there_are_words_in_the_form_already">Im Formular steht schon etwas.</string>
     <string name="there_is_no_text_in_the_file">In der Datei steht kein Text.</string>
     <string name="this_blog_does_not_show_its_devices">Dieser Blog zeigt der App seine Geräte noch nicht; ein neueres ./blog.sh kann es. Auf dem Server zeigt ./blog.sh pair --list sie.</string>
     <string name="this_blog_s_engine_does_not_offer">Die Engine dieses Blogs bietet der App diese Prüfung noch nicht an. Sie kommt mit einem neueren ./blog.sh.</string>

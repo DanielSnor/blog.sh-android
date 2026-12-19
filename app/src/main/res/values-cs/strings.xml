@@ -27,6 +27,7 @@
     <string name="a_row_opens_its_post_swiped_to">Ťuknutím na řádek příspěvek otevřeš. Tahem do strany ho posuneš, zveřejníš nebo mu zrušíš plán; podržený nabídne všechno najednou — a jde přenést na jiné místo ve frontě.</string>
     <string name="a_row_restores_its_post_tap_it">Ťuknutím na řádek příspěvek obnovíš; appka se nejdřív zeptá.</string>
     <string name="a_text_from_a_file_goes_in">Text ze souboru se vloží tam, kde je kurzor, a soubor zůstane, jak je. Odstavce v něm odděluje prázdný řádek.</string>
+    <string name="a_text_was_shared_with_the_app">Do appky byl sdílen text.</string>
     <string name="accent">Zvýraznění</string>
     <string name="actions">Akce</string>
     <string name="add_a_blog">Přidat blog</string>
@@ -34,6 +35,7 @@
     <string name="add_a_text_from_a_file">Přidat text ze souboru</string>
     <string name="add_as_another_blog">Přidat jako další blog</string>
     <string name="add_from_files">Přidat ze souborů</string>
+    <string name="add_it_to_the_end_of_the">Připsat na konec textu</string>
     <string name="an_unlisted_post_keeps_its_address_and">Příspěvek mimo výpisy zůstane na své adrese, ale zmizí z výpisů, feedů, sitemapy i hledání. Dva řádky pod ním mají třetí stav: jak to dělá web.</string>
     <string name="announce">Oznámit</string>
     <string name="announce_2">Oznámit „%1$s“?</string>
@@ -131,6 +133,7 @@
     <string name="kept_on_the_device_it_goes_to">Uloženo do zařízení. Na blog odejde jako koncept, jakmile se server ozve.</string>
     <string name="key">Klíč</string>
     <string name="language">Jazyk</string>
+    <string name="let_go_of_the_shared_text">Sdílený text zahodit</string>
     <string name="light">Světlý</string>
     <string name="link">Odkaz</string>
     <string name="list">Seznam</string>
@@ -225,6 +228,7 @@
     <string name="rename_slug">Přejmenovat slug</string>
     <string name="renamed">Přejmenováno: %1$s</string>
     <string name="replace">Nahradit</string>
+    <string name="replace_what_is_written">Nahradit rozepsané</string>
     <string name="replace_what_is_written_here_with_the">Nahradit to, co je tu napsané, textem od překladače? Nic se neuloží, dokud to neuložíš.</string>
     <string name="reschedule">Přeplánovat</string>
     <string name="rescheduled">Přeplánováno</string>
@@ -344,6 +348,7 @@
     <string name="the_time_offered_is_the_next_free">Nabídnutý čas je nejbližší volný slot.</string>
     <string name="the_translator_on_the_server_is_at">Překladač na serveru pracuje. Může to trvat i přes minutu a nic se neuloží, dokud to neuložíš.</string>
     <string name="the_translator_s_text_read_it_before">Text od překladače. Než ho uložíš, přečti si ho.</string>
+    <string name="there_are_words_in_the_form_already">Ve formuláři už něco je.</string>
     <string name="there_is_no_text_in_the_file">V souboru žádný text není.</string>
     <string name="this_blog_does_not_show_its_devices">Tenhle blog zatím appce svá zařízení neukáže; novější ./blog.sh to umí. Na serveru je ukáže ./blog.sh pair --list.</string>
     <string name="this_blog_s_engine_does_not_offer">Engine tohohle blogu tuhle kontrolu appce zatím nenabízí. Přijde s novějším ./blog.sh.</string>

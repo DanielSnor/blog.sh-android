@@ -36,6 +36,23 @@
                 <data android:scheme="blogsh" android:host="pair" />
             </intent-filter>
         </activity>
+        <!-- A text, or a file of text or Markdown, shared from another app into the New post form.
+             In a task of its own: in the app's, a second share would only bring the app forward. -->
+        <activity
+            android:name=".ShareActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/markdown" />
+                <data android:mimeType="text/x-markdown" />
+            </intent-filter>
+        </activity>
+
     </application>
 
 </manifest>

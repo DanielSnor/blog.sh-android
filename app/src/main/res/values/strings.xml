@@ -27,6 +27,7 @@
     <string name="a_row_opens_its_post_swiped_to">A row opens its post. Swiped to a side it is moved, published or taken off the plan; held, it offers all of that — and can be carried to another place in the queue.</string>
     <string name="a_row_restores_its_post_tap_it">A row restores its post: tap it, and it asks first.</string>
     <string name="a_text_from_a_file_goes_in">A text from a file goes in where the caret is, and the file stays as it is. In it, an empty line ends a paragraph.</string>
+    <string name="a_text_was_shared_with_the_app">A text was shared with the app.</string>
     <string name="accent">Accent</string>
     <string name="actions">Actions</string>
     <string name="add_a_blog">Add a blog</string>
@@ -34,6 +35,7 @@
     <string name="add_a_text_from_a_file">Add a text from a file</string>
     <string name="add_as_another_blog">Add as another blog</string>
     <string name="add_from_files">Add from files</string>
+    <string name="add_it_to_the_end_of_the">Add it to the end of the text</string>
     <string name="an_unlisted_post_keeps_its_address_and">An unlisted post keeps its address and leaves the listings, the feeds, the sitemap and the search. The two under it have a third state: whatever the site does.</string>
     <string name="announce">Announce</string>
     <string name="announce_2">Announce \'%1$s\'?</string>
@@ -131,6 +133,7 @@
     <string name="kept_on_the_device_it_goes_to">Kept on the device. It goes to the blog as a draft once the server answers.</string>
     <string name="key">Key</string>
     <string name="language">Language</string>
+    <string name="let_go_of_the_shared_text">Let go of the shared text</string>
     <string name="light">Light</string>
     <string name="link">Link</string>
     <string name="list">List</string>
@@ -225,6 +228,7 @@
     <string name="rename_slug">Rename slug</string>
     <string name="renamed">Renamed: %1$s</string>
     <string name="replace">Replace</string>
+    <string name="replace_what_is_written">Replace what is written</string>
     <string name="replace_what_is_written_here_with_the">Replace what is written here with the translator\'s text? Nothing is saved until you save it.</string>
     <string name="reschedule">Reschedule</string>
     <string name="rescheduled">Rescheduled</string>
@@ -344,6 +348,7 @@
     <string name="the_time_offered_is_the_next_free">The time offered is the next free publishing slot.</string>
     <string name="the_translator_on_the_server_is_at">The translator on the server is at work. It can take a minute or more, and nothing is saved until you save it.</string>
     <string name="the_translator_s_text_read_it_before">The translator\'s text. Read it before you save it.</string>
+    <string name="there_are_words_in_the_form_already">There are words in the form already.</string>
     <string name="there_is_no_text_in_the_file">There is no text in the file.</string>
     <string name="this_blog_does_not_show_its_devices">This blog does not show its devices to the app yet; a newer ./blog.sh will. On the server, ./blog.sh pair --list shows them.</string>
     <string name="this_blog_s_engine_does_not_offer">This blog\'s engine does not offer this check to the app yet. It comes with a newer ./blog.sh.</string>

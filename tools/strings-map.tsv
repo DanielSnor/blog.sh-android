@@ -24,6 +24,7 @@ a_post_without_words	A post without words
 a_row_opens_its_post_swiped_to	A row opens its post. Swiped to a side it is moved, published or taken off the plan; held, it offers all of that -- and can be carried to another place in the queue.
 a_row_restores_its_post_tap_it	A row restores its post: tap it, and it asks first.
 a_text_from_a_file_goes_in	A text from a file goes in where the caret is, and the file stays as it is. In it, an empty line ends a paragraph.
+a_text_was_shared_with_the_app	A text was shared with the app.
 accent	Accent
 actions	Actions
 add_a_blog	Add a blog
@@ -31,6 +32,7 @@ add_a_picture_or_video	Add a picture or video
 add_a_text_from_a_file	Add a text from a file
 add_as_another_blog	Add as another blog
 add_from_files	Add from files
+add_it_to_the_end_of_the	Add it to the end of the text
 an_unlisted_post_keeps_its_address_and	An unlisted post keeps its address and leaves the listings, the feeds, the sitemap and the search. The two under it have a third state: whatever the site does.
 announce	Announce
 announce_2	Announce '%@'?
@@ -128,6 +130,7 @@ keep_on_the_device	Keep on the device
 kept_on_the_device_it_goes_to	Kept on the device. It goes to the blog as a draft once the server answers.
 key	Key
 language	Language
+let_go_of_the_shared_text	Let go of the shared text
 light	Light
 link	Link
 list	List
@@ -222,6 +225,7 @@ rename	Rename
 rename_slug	Rename slug
 renamed	Renamed: %@
 replace	Replace
+replace_what_is_written	Replace what is written
 replace_what_is_written_here_with_the	Replace what is written here with the translator's text? Nothing is saved until you save it.
 reschedule	Reschedule
 rescheduled	Rescheduled
@@ -341,6 +345,7 @@ the_text_is_missing_the_blog_takes	The text is missing: the blog takes no post o
 the_time_offered_is_the_next_free	The time offered is the next free publishing slot.
 the_translator_on_the_server_is_at	The translator on the server is at work. It can take a minute or more, and nothing is saved until you save it.
 the_translator_s_text_read_it_before	The translator's text. Read it before you save it.
+there_are_words_in_the_form_already	There are words in the form already.
 there_is_no_text_in_the_file	There is no text in the file.
 this_blog_does_not_show_its_devices	This blog does not show its devices to the app yet; a newer ./blog.sh will. On the server, ./blog.sh pair --list shows them.
 this_blog_s_engine_does_not_offer	This blog's engine does not offer this check to the app yet. It comes with a newer ./blog.sh.
